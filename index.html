@@ -6,7 +6,7 @@
   <title>Maninder Singh | IT Professional &amp; Web Developer</title>
 
   <!-- SEO + link previews (LinkedIn, iMessage, Slack, etc.) -->
-  <meta name="description" content="Maninder Singh — IT professional specializing in networking and IT support, and full-stack web developer (React, Next.js, Python). Available for freelance web development and IT consulting." />
+  <meta name="description" content="Maninder Singh — enterprise IT professional in endpoint management, network security, and Microsoft 365/Azure administration, and web developer (React, Next.js, Python). Available for freelance web development and IT consulting." />
   <link rel="canonical" href="https://maninder-12.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://maninder-12.github.io/" />
@@ -18,13 +18,18 @@
 
   <link rel="icon" href="favicon.png" type="image/png" />
 
+  <!-- Apply saved/system theme before the page paints (avoids a light flash in dark mode) -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
   <!-- Load the hero assets early -->
   <link rel="preload" href="it-room.webp" as="image" type="image/webp" />
-
-  <!-- Google Font: preconnect + only the weights actually used -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <!-- Structured data so Google understands who this page is about -->
   <script type="application/ld+json">
@@ -32,7 +37,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Maninder Singh",
-    "jobTitle": "IT Professional | Network & Support Specialist",
+    "jobTitle": "IT Field Technician – Systems & Network Support",
     "url": "https://maninder-12.github.io/",
     "image": "https://maninder-12.github.io/profile.jpg",
     "email": "mailto:singhmaninder1245@gmail.com",
@@ -45,16 +50,21 @@
 
   <style>
     *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       min-height: 100vh;
       margin: 0;
       display: flex;
       flex-direction: column;
-      font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;  /* uses each device's built-in font: no download */
       color: #333;
       background: #1d2733 url('it-room.webp') no-repeat center / cover;
       background-attachment: fixed;
+    }
+    /* Dark mode: tint the photo so it matches the dark cards */
+    [data-theme="dark"] body {
+      background-image: linear-gradient(rgba(8, 12, 18, 0.72), rgba(8, 12, 18, 0.72)), url('it-room.webp');
     }
 
     .container {
@@ -62,7 +72,7 @@
       width: 100%;
       max-width: 800px;
       margin: 0 auto;
-      padding: 50px 20px;
+      padding: 30px 20px 50px;
       text-align: center;
     }
 
@@ -197,15 +207,219 @@
       .social-links a { display: inline-block; padding: 8px 0; } /* bigger tap targets */
     }
 
+    /* ---------- Theme colors (light default, dark via toggle) ---------- */
+    :root {
+      --card: rgba(255, 255, 255, 0.95);
+      --text: #333;
+      --muted: #555;
+      --accent: #0066b0;
+      --chip: #eef4fa;
+      --line: #dde5ee;
+    }
+    [data-theme="dark"] {
+      --card: rgba(20, 26, 34, 0.94);
+      --text: #e6e9ee;
+      --muted: #a9b3bf;
+      --accent: #6cb4ee;
+      --chip: #243041;
+      --line: #334155;
+    }
+    body { color: var(--text); }
+    .hero, .card { background: var(--card); }
+    .hero h2, .facts span, .availability { color: var(--muted) !important; }
+    .social-links a { color: var(--accent); }
+    .social-links a:hover { color: var(--accent); }
+
+    /* ---------- Sticky navigation ---------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+    .nav-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-name {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      margin: 0 0 0 auto;
+      padding: 0;
+      list-style: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--chip); }
+    .nav-links a.active { color: var(--accent); font-weight: 500; }
+    section[id] { scroll-margin-top: 72px; }   /* stop the nav covering section titles */
+
+    .theme-toggle {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .theme-toggle:focus-visible { outline: 3px solid #0077cc; outline-offset: 3px; }
+
+    /* ---------- Section cards ---------- */
+    .card {
+      margin-top: 30px;
+      border-radius: 10px;
+      padding: 36px 40px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: left;
+    }
+    .card > h2 {
+      margin: 0 0 22px;
+      font-size: 26px;
+      text-align: center;
+    }
+    .card h3 { margin: 0; font-size: 18px; }
+    .meta { margin: 4px 0 10px; color: var(--muted); font-size: 14px; }
+
+    /* Skills */
+    .skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .skill-groups h3 { margin-bottom: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .chips li {
+      background: var(--chip);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+
+    /* Experience + Education timeline */
+    .timeline { margin: 0; padding: 0; list-style: none; }
+    .timeline > li {
+      position: relative;
+      padding: 0 0 24px 26px;
+      border-left: 2px solid var(--line);
+    }
+    .timeline > li:last-child { padding-bottom: 0; }
+    .timeline > li::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #0077cc;
+    }
+    .timeline ul { margin: 0; padding-left: 18px; line-height: 1.6; }
+
+    /* Certifications + Services grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .tile {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .tile p { margin: 6px 0 0; line-height: 1.5; font-size: 15px; }
+    .tile a { color: var(--accent); font-size: 14px; }
+    .center { text-align: center; margin-top: 24px; }
+    .cert-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+    .cert-list .tile { flex: 0 1 200px; }
+    .tools { margin: 22px 0 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* Testimonials */
+    .quotes { grid-template-columns: 1fr; }
+    .quote { margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .quote blockquote {
+      margin: 0 0 14px;
+      font-style: italic;
+      line-height: 1.6;
+      position: relative;
+      padding-top: 18px;
+    }
+    .quote blockquote::before {
+      content: "\201C";
+      position: absolute;
+      top: -14px;
+      left: -4px;
+      font-size: 48px;
+      color: #0077cc;
+      opacity: 0.5;
+      font-style: normal;
+    }
+    .quote figcaption { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+    /* Placeholders to replace before publishing */
+    mark.todo { background: #ffe58a; color: #5a4300; padding: 0 3px; border-radius: 3px; }
+
+    /* Cards fade in as you scroll to them */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.shown { opacity: 1; transform: none; }
+
+    @media (max-width: 760px) {
+      .nav-name { display: none; }          /* phones: just the scrollable links + toggle */
+      .nav-links { margin-left: 0; flex: 1; }
+      .nav-inner { gap: 8px; padding: 0 8px; }
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+      .card > h2 { font-size: 22px; }
+    }
+
     /* Respect users who turn off animations */
     @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
       .animate { opacity: 1; animation: none; }
+      html { scroll-behavior: auto; }
       .cursor { display: none; }
       .btn, .btn:hover { transition: none; transform: none; }
     }
   </style>
 </head>
 <body>
+  <nav class="site-nav" aria-label="Main">
+    <div class="nav-inner">
+      <a class="nav-name" href="#top">Maninder Singh</a>
+      <ul class="nav-links">
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#services">Services</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode">🌙</button>
+    </div>
+  </nav>
+
   <main class="container" id="top">
     <section class="hero">
       <!-- Real text is in the HTML so search engines and screen readers always see it;
@@ -213,22 +427,22 @@
       <h1 aria-label="Hello, I am Maninder Singh">
         <span class="type" data-text="Hello, I am Maninder Singh" aria-hidden="true">Hello, I am Maninder Singh</span><span class="cursor" aria-hidden="true">|</span>
       </h1>
-      <h2 class="animate delay-1">IT Professional | Network &amp; Support Specialist</h2>
+      <h2 class="animate delay-1">IT Professional | Endpoint, Network &amp; Cloud Administration</h2>
 
       <img src="profile.jpg" alt="Maninder Singh" class="profile-pic animate delay-2"
            width="225" height="225" fetchpriority="high" decoding="async" />
 
       <p class="animate delay-2">
-        I'm a results-driven IT professional with a strong background in networking and IT support, currently pursuing a Master of Science in Information Technology Management. I configure and troubleshoot network environments to keep connectivity and performance seamless, and I manage incoming IT tickets with fast, effective resolutions.
+        I'm an enterprise IT professional focused on endpoint management, network security, and cloud administration. I work across Microsoft 365, Azure, and MDM platforms, remediate vulnerabilities, and support infrastructure spread across multiple locations. I'm currently pursuing a Master of Science in Information Technology and Management at Western Governors University.
       </p>
       <p class="animate delay-2">
         I'm also a full-stack web developer working with Python, HTML, CSS, JavaScript, React.js, and Next.js. I've built websites that help small businesses market themselves, along with several hands-on projects through my coursework.
       </p>
 
       <ul class="facts animate delay-2">
-        <li><strong class="type" data-text="2+ Years" data-delay="0">2+ Years</strong><span>Experience</span></li>
+        <li><strong class="type" data-text="3+ Years" data-delay="0">3+ Years</strong><span>Experience</span></li>
         <li><strong class="type" data-text="5+ Projects" data-delay="900">5+ Projects</strong><span>Completed</span></li>
-        <li><strong class="type" data-text="4+ Certifications" data-delay="2000">4+ Certifications</strong><span>Earned</span></li>
+        <li><strong class="type" data-text="5 Certifications" data-delay="2000">5 Certifications</strong><span>Earned</span></li>
       </ul>
 
       <a href="resume.pdf" class="btn animate delay-3" download="Maninder-Singh-Resume.pdf">Download Resume (PDF)</a>
@@ -244,6 +458,216 @@
         Let's work together — available for freelance web development and IT consulting opportunities.
       </p>
     </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="card reveal" id="skills">
+      <h2>Skills</h2>
+      <div class="skill-groups">
+        <div>
+          <h3>Cloud &amp; Endpoint</h3>
+          <ul class="chips">
+            <li>Microsoft 365</li>
+            <li>Entra ID / Azure AD</li>
+            <li>Intune</li>
+            <li>Autopilot</li>
+            <li>Conditional Access</li>
+            <li>MFA / SSO</li>
+            <li>Exchange Admin</li>
+            <li>SharePoint &amp; OneDrive Admin</li>
+            <li>Defender for Endpoint</li>
+            <li>Scalefusion MDM</li>
+            <li>SOTI MobiControl</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Systems &amp; Networking</h3>
+          <ul class="chips">
+            <li>Active Directory</li>
+            <li>Group Policy</li>
+            <li>IAM</li>
+            <li>TCP/IP</li>
+            <li>DNS / DHCP</li>
+            <li>VLANs</li>
+            <li>Windows Server</li>
+            <li>Windows / macOS / Linux</li>
+            <li>Patching</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Security &amp; Monitoring</h3>
+          <ul class="chips">
+            <li>Endpoint Security</li>
+            <li>Vulnerability Remediation</li>
+            <li>Patch Management</li>
+            <li>High Availability</li>
+            <li>ConnectSecure</li>
+            <li>Wireshark</li>
+            <li>Splunk</li>
+            <li>Grafana</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Automation &amp; Web Development</h3>
+          <ul class="chips">
+            <li>Python</li>
+            <li>PowerShell</li>
+            <li>Power Automate</li>
+            <li>SQL</li>
+            <li>Git / GitHub</li>
+            <li>HTML / CSS</li>
+            <li>JavaScript</li>
+            <li>React.js</li>
+            <li>Next.js</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tools"><strong>Tools:</strong> ServiceNow, N-able N-central, LogMeIn, Citrix, Smartsheet, Zoom Workplace, WinSCP, PuTTY</p>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="card reveal" id="experience">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li>
+          <h3>IT Field Technician – Systems &amp; Network Support</h3>
+          <p class="meta">Uncle Giuseppe's Marketplace · March 2025 – Present</p>
+          <ul>
+            <li>Lead frontline IT resource, resolving 75–100+ tickets a week with a 99% resolution rate.</li>
+            <li>Administer Microsoft 365, Active Directory, and Azure for 1,200+ users: licensing, access controls, Group Policy, and device provisioning.</li>
+            <li>Manage 300+ Microsoft Copilot AI agents, covering configuration, access governance, and security permissions.</li>
+            <li>Led the rollout of iOS and Android device management with Intune and Scalefusion.</li>
+            <li>Build Python and PowerShell automation for identity and endpoint reporting (inactive users, MFA gaps, Intune check-ins).</li>
+            <li>Remediate network and endpoint vulnerabilities with ConnectSecure, and manage network security and redundancy across 14 locations.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>IT Field Technician</h3>
+          <p class="meta">Northwell Health · November 2024 – March 2025</p>
+          <ul>
+            <li>Supported the EPIC Technical Dress Rehearsal across inpatient and ambulatory sites, validating device readiness for go-live.</li>
+            <li>Administered Okta MFA: authentication policies, user enrollment, and troubleshooting.</li>
+            <li>Imaged and deployed workstations and set up peripherals, from printers to badge readers and signature pads.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Endpoint Technician</h3>
+          <p class="meta">Adelphi University · February 2022 – May 2023</p>
+          <ul>
+            <li>Closed 25+ ServiceNow tickets a day with a 95% satisfaction rating.</li>
+            <li>Identified 500+ end-of-life devices and coordinated their decommissioning.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>IT Support Intern</h3>
+          <p class="meta">Community Federal Savings Bank · September 2021 – January 2022</p>
+          <ul>
+            <li>Monitored systems daily and supported desktops, LAN/WAN, and cloud applications.</li>
+            <li>Contributed to early-stage cloud integration efforts.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="card reveal" id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        <div class="tile">
+          <h3>IT Asset Management Portal</h3>
+          <p>Designed and deployed a production asset portal for the IT department at Uncle Giuseppe's Marketplace. It brings together 2,500+ endpoints across 14 locations, tracking ownership, location, assignment status, and each device's lifecycle.</p>
+        </div>
+        <div class="tile">
+          <h3>Enterprise Home Lab</h3>
+          <p>Built a virtualized enterprise lab with Proxmox and pfSense to practice domain, firewall, networking, and endpoint administration.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CERTIFICATIONS ================= -->
+    <!-- To add a "Verify" link to a tile, put this under its issuer line:
+         <a href="YOUR-CREDLY-LINK" target="_blank" rel="noopener noreferrer">Verify →</a> -->
+    <section class="card reveal certs" id="certifications">
+      <h2>Certifications</h2>
+      <div class="cert-list">
+        <div class="tile">
+          <h3>AWS Certified Cloud Practitioner</h3>
+          <p class="meta">Amazon Web Services · CLF-C02</p>
+        </div>
+        <div class="tile">
+          <h3>Microsoft 365 Administrator</h3>
+          <p class="meta">Microsoft · MS-102</p>
+        </div>
+        <div class="tile">
+          <h3>CompTIA A+</h3>
+          <p class="meta">CompTIA</p>
+        </div>
+        <div class="tile">
+          <h3>Google Cybersecurity</h3>
+          <p class="meta">Google</p>
+        </div>
+        <div class="tile">
+          <h3>Certified Associate in Project Management (CAPM)</h3>
+          <p class="meta">PMI</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section class="card reveal" id="education">
+      <h2>Education</h2>
+      <ol class="timeline">
+        <li>
+          <h3>Master of Science, Information Technology and Management</h3>
+          <p class="meta">Western Governors University · June 2025 – Present</p>
+        </li>
+        <li>
+          <h3>Bachelor of Science, Computer Science – Information Security</h3>
+          <p class="meta">Adelphi University · September 2019 – May 2023</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <!-- Quotes from LinkedIn recommendations -->
+    <section class="card reveal" id="testimonials">
+      <h2>What People Say</h2>
+      <div class="grid quotes">
+        <figure class="tile quote">
+          <blockquote>Maninder responded to fluid situations with impressive onsite in light of client's needs changing in the field, he typically went above and beyond regularly to ensure client satisfaction was met on all jobs. He also maintained flexibility and was always responsive to his coordinator and fellow technicians. He is driven and passionate about pursuing his ideals in technology. I would work with him again.</blockquote>
+          <figcaption><strong>Narendra Bindra</strong><br />Cloud Engineer · Azure &amp; AWS Certified</figcaption>
+        </figure>
+        <figure class="tile quote">
+          <blockquote>Working with Maninder has been a pleasure! He is a very detail-oriented and skilled technician, always ready to take on new challenges. Maninder is a strong leader and reliable in all environments.</blockquote>
+          <figcaption><strong>Jessenia Mejia</strong><br />Project Manager, Motiva Networks</figcaption>
+        </figure>
+        <figure class="tile quote">
+          <blockquote>I have had the pleasure of working alongside Maninder Singh on a project as IT Field Service Technicians tasked with performing Technical Dress Rehearsal for newly implemented hardware and software in various healthcare locations throughout New York City. For the duration of the project, Maninder exhibited exceptional customer service, problem solving, and collaborative skills. Studious and intent to learn, his dedication to the IT profession and professional development makes him an ideal candidate for any role.</blockquote>
+          <figcaption><strong>Tyler Edwards</strong><br />IT Field Technician, Custom Computer Specialists</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="card reveal" id="services">
+      <h2>Services</h2>
+      <div class="grid">
+        <div class="tile">
+          <h3>Small Business Websites</h3>
+          <p>Modern, mobile-friendly websites that help your business get found and win customers.</p>
+        </div>
+        <div class="tile">
+          <h3>Network Setup &amp; Troubleshooting</h3>
+          <p>Office and store networks set up right, plus fast fixes when connectivity goes down.</p>
+        </div>
+        <div class="tile">
+          <h3>IT Support &amp; Consulting</h3>
+          <p>Microsoft 365 setup, device management, security hardening, and practical advice on the right tech for your team.</p>
+        </div>
+      </div>
+      <p class="center">
+        <a class="btn" href="mailto:singhmaninder1245@gmail.com?subject=Project%20inquiry">Get in Touch</a>
+      </p>
+    </section>
   </main>
 
   <footer>
@@ -255,6 +679,54 @@
   <script>
     (function () {
       document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Dark mode toggle
+      var root = document.documentElement;
+      var btn = document.querySelector('.theme-toggle');
+      function syncBtn() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        btn.textContent = dark ? '☀️' : '🌙';
+        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      syncBtn();
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        syncBtn();
+      });
+
+      // Fade section cards in as they scroll into view
+      var cards = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12 });
+        cards.forEach(function (c) { io.observe(c); });
+      } else {
+        cards.forEach(function (c) { c.classList.add('shown'); });
+      }
+
+      // Highlight the nav link for the section currently on screen
+      var navLinks = document.querySelectorAll('.nav-links a');
+      if ('IntersectionObserver' in window) {
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            navLinks.forEach(function (a) {
+              var on = a.getAttribute('href') === '#' + e.target.id;
+              a.classList.toggle('active', on);
+              if (on && window.innerWidth <= 760) {
+                var ul = a.closest('ul');
+                ul.scrollLeft = a.offsetLeft - ul.offsetLeft - 40;  // keep active link visible on phones
+              }
+            });
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        document.querySelectorAll('main section[id]').forEach(function (sec) { spy.observe(sec); });
+      }
 
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
