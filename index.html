@@ -338,6 +338,7 @@
       background: #0077cc;
     }
     .timeline ul { margin: 0; padding-left: 18px; line-height: 1.6; }
+    .summary { margin: 0; line-height: 1.5; }
 
     /* Certifications + Services grid */
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
@@ -360,20 +361,55 @@
       margin: 0 0 14px;
       font-style: italic;
       line-height: 1.6;
-      position: relative;
-      padding-top: 18px;
-    }
-    .quote blockquote::before {
-      content: "\201C";
-      position: absolute;
-      top: -14px;
-      left: -4px;
-      font-size: 48px;
-      color: #0077cc;
-      opacity: 0.5;
-      font-style: normal;
     }
     .quote figcaption { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+    /* Website cards */
+    .sub-head { margin: 30px 0 14px; font-size: 18px; text-align: center; }
+    .sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 300px)); justify-content: center; gap: 16px; }
+    .site-card {
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      color: var(--text);
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .site-card:hover, .site-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: #0077cc;
+      box-shadow: 0 10px 24px rgba(0, 119, 204, 0.18);
+    }
+    .site-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: var(--chip);
+      border-bottom: 1px solid var(--line);
+    }
+    .dots { display: flex; gap: 5px; }
+    .dots i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; }
+    .dots i:nth-child(2) { background: #febc2e; }
+    .dots i:nth-child(3) { background: #28c840; }
+    .url {
+      flex: 1;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .site-body { padding: 16px 18px 18px; }
+    .site-body h4 { margin: 0 0 6px; font-size: 17px; }
+    .site-body p { margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+    .visit { font-size: 14px; font-weight: 500; color: var(--accent); }
+    .arrow { display: inline-block; transition: transform 0.25s ease; }
+    .site-card:hover .arrow { transform: translateX(5px); }
 
     /* Placeholders to replace before publishing */
     mark.todo { background: #ffe58a; color: #5a4300; padding: 0 3px; border-radius: 3px; }
@@ -400,6 +436,7 @@
       html { scroll-behavior: auto; }
       .cursor { display: none; }
       .btn, .btn:hover { transition: none; transform: none; }
+      .site-card, .site-card:hover, .arrow, .site-card:hover .arrow { transition: none; transform: none; }
     }
   </style>
 </head>
@@ -444,8 +481,6 @@
         <li><strong class="type" data-text="5+ Projects" data-delay="900">5+ Projects</strong><span>Completed</span></li>
         <li><strong class="type" data-text="5 Certifications" data-delay="2000">5 Certifications</strong><span>Earned</span></li>
       </ul>
-
-      <a href="resume.pdf" class="btn animate delay-3" download="Maninder-Singh-Resume.pdf">Download Resume (PDF)</a>
 
       <ul class="social-links animate delay-3" aria-label="Contact links">
         <li><a href="https://linkedin.com/in/manindersingh11" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
@@ -531,41 +566,27 @@
         <li>
           <h3>IT Field Technician – Systems &amp; Network Support</h3>
           <p class="meta">Uncle Giuseppe's Marketplace · March 2025 – Present</p>
-          <ul>
-            <li>Lead frontline IT resource, resolving 75–100+ tickets a week with a 99% resolution rate.</li>
-            <li>Administer Microsoft 365, Active Directory, and Azure for 1,200+ users: licensing, access controls, Group Policy, and device provisioning.</li>
-            <li>Manage 300+ Microsoft Copilot AI agents, covering configuration, access governance, and security permissions.</li>
-            <li>Led the rollout of iOS and Android device management with Intune and Scalefusion.</li>
-            <li>Build Python and PowerShell automation for identity and endpoint reporting (inactive users, MFA gaps, Intune check-ins).</li>
-            <li>Remediate network and endpoint vulnerabilities with ConnectSecure, and manage network security and redundancy across 14 locations.</li>
-          </ul>
+          <p class="summary">Microsoft 365, Azure, and device management across a multi-location grocery chain.</p>
         </li>
         <li>
           <h3>IT Field Technician</h3>
           <p class="meta">Northwell Health · November 2024 – March 2025</p>
-          <ul>
-            <li>Supported the EPIC Technical Dress Rehearsal across inpatient and ambulatory sites, validating device readiness for go-live.</li>
-            <li>Administered Okta MFA: authentication policies, user enrollment, and troubleshooting.</li>
-            <li>Imaged and deployed workstations and set up peripherals, from printers to badge readers and signature pads.</li>
-          </ul>
+          <p class="summary">Workstation deployment and go-live readiness for the EPIC rollout.</p>
         </li>
         <li>
           <h3>Endpoint Technician</h3>
           <p class="meta">Adelphi University · February 2022 – May 2023</p>
-          <ul>
-            <li>Closed 25+ ServiceNow tickets a day with a 95% satisfaction rating.</li>
-            <li>Identified 500+ end-of-life devices and coordinated their decommissioning.</li>
-          </ul>
+          <p class="summary">Frontline IT support for students and staff.</p>
         </li>
         <li>
           <h3>IT Support Intern</h3>
           <p class="meta">Community Federal Savings Bank · September 2021 – January 2022</p>
-          <ul>
-            <li>Monitored systems daily and supported desktops, LAN/WAN, and cloud applications.</li>
-            <li>Contributed to early-stage cloud integration efforts.</li>
-          </ul>
+          <p class="summary">System monitoring and end-user support.</p>
         </li>
       </ol>
+      <p class="center">
+        <a class="btn" href="resume.pdf" download="Maninder-Singh-Resume.pdf">Download Resume (PDF)</a>
+      </p>
     </section>
 
     <!-- ================= PROJECTS ================= -->
@@ -580,6 +601,55 @@
           <h3>Enterprise Home Lab</h3>
           <p>Built a virtualized enterprise lab with Proxmox and pfSense to practice domain, firewall, networking, and endpoint administration.</p>
         </div>
+      </div>
+
+      <h3 class="sub-head">Websites I've Built</h3>
+      <!-- To add another site, copy one <a class="site-card"> block and change the link, domain, name and description -->
+      <div class="sites">
+        <a class="site-card" href="https://primegoldbuyers.com" target="_blank" rel="noopener noreferrer">
+          <div class="site-bar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="url">primegoldbuyers.com</span>
+          </div>
+          <div class="site-body">
+            <h4>Prime Gold Buyers</h4>
+            <p>Business website for a gold buying company.</p>
+            <span class="visit">Visit Site <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="site-card" href="https://toplinepartyrentals.com" target="_blank" rel="noopener noreferrer">
+          <div class="site-bar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="url">toplinepartyrentals.com</span>
+          </div>
+          <div class="site-body">
+            <h4>Topline Party Rentals</h4>
+            <p>Website for a party and event rental business.</p>
+            <span class="visit">Visit Site <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="site-card" href="https://tri-stateamusements.com" target="_blank" rel="noopener noreferrer">
+          <div class="site-bar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="url">tri-stateamusements.com</span>
+          </div>
+          <div class="site-body">
+            <h4>Tri-State Amusements</h4>
+            <p>Website for an amusement and event rental company.</p>
+            <span class="visit">Visit Site <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="site-card" href="https://princeliquors.com" target="_blank" rel="noopener noreferrer">
+          <div class="site-bar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="url">princeliquors.com</span>
+          </div>
+          <div class="site-body">
+            <h4>Prince Liquors</h4>
+            <p>Website for a local liquor store.</p>
+            <span class="visit">Visit Site <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -633,15 +703,15 @@
       <h2>What People Say</h2>
       <div class="grid quotes">
         <figure class="tile quote">
-          <blockquote>Maninder responded to fluid situations with impressive onsite in light of client's needs changing in the field, he typically went above and beyond regularly to ensure client satisfaction was met on all jobs. He also maintained flexibility and was always responsive to his coordinator and fellow technicians. He is driven and passionate about pursuing his ideals in technology. I would work with him again.</blockquote>
+          <blockquote>“Maninder responded to fluid situations with impressive onsite in light of client's needs changing in the field, he typically went above and beyond regularly to ensure client satisfaction was met on all jobs. He also maintained flexibility and was always responsive to his coordinator and fellow technicians. He is driven and passionate about pursuing his ideals in technology. I would work with him again.”</blockquote>
           <figcaption><strong>Narendra Bindra</strong><br />Cloud Engineer · Azure &amp; AWS Certified</figcaption>
         </figure>
         <figure class="tile quote">
-          <blockquote>Working with Maninder has been a pleasure! He is a very detail-oriented and skilled technician, always ready to take on new challenges. Maninder is a strong leader and reliable in all environments.</blockquote>
+          <blockquote>“Working with Maninder has been a pleasure! He is a very detail-oriented and skilled technician, always ready to take on new challenges. Maninder is a strong leader and reliable in all environments.”</blockquote>
           <figcaption><strong>Jessenia Mejia</strong><br />Project Manager, Motiva Networks</figcaption>
         </figure>
         <figure class="tile quote">
-          <blockquote>I have had the pleasure of working alongside Maninder Singh on a project as IT Field Service Technicians tasked with performing Technical Dress Rehearsal for newly implemented hardware and software in various healthcare locations throughout New York City. For the duration of the project, Maninder exhibited exceptional customer service, problem solving, and collaborative skills. Studious and intent to learn, his dedication to the IT profession and professional development makes him an ideal candidate for any role.</blockquote>
+          <blockquote>“I have had the pleasure of working alongside Maninder Singh on a project as IT Field Service Technicians tasked with performing Technical Dress Rehearsal for newly implemented hardware and software in various healthcare locations throughout New York City. For the duration of the project, Maninder exhibited exceptional customer service, problem solving, and collaborative skills. Studious and intent to learn, his dedication to the IT profession and professional development makes him an ideal candidate for any role.”</blockquote>
           <figcaption><strong>Tyler Edwards</strong><br />IT Field Technician, Custom Computer Specialists</figcaption>
         </figure>
       </div>
