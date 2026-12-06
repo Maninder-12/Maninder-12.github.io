@@ -3,31 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maninder Singh | Resume</title>
+  <title>Maninder Singh | IT Professional &amp; Web Developer</title>
 
-  <!-- ✅ Favicon -->
+  <!-- SEO + link previews (LinkedIn, iMessage, Slack, etc.) -->
+  <meta name="description" content="Maninder Singh — IT professional specializing in networking and IT support, and full-stack web developer (React, Next.js, Python). Available for freelance web development and IT consulting." />
+  <link rel="canonical" href="https://maninder-12.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://maninder-12.github.io/" />
+  <meta property="og:title" content="Maninder Singh | IT Professional &amp; Web Developer" />
+  <meta property="og:description" content="Networking, IT support, and full-stack web development. Available for freelance and consulting work." />
+  <meta property="og:image" content="https://maninder-12.github.io/profile.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#0077cc" />
+
   <link rel="icon" href="favicon.png" type="image/png" />
 
-  <!-- Google Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Load the hero assets early -->
+  <link rel="preload" href="it-room.webp" as="image" type="image/webp" />
 
-  <!-- ✅ Typed.js Library -->
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <!-- Google Font: preconnect + only the weights actually used -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Structured data so Google understands who this page is about -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Maninder Singh",
+    "jobTitle": "IT Professional | Network & Support Specialist",
+    "url": "https://maninder-12.github.io/",
+    "image": "https://maninder-12.github.io/profile.jpg",
+    "email": "mailto:singhmaninder1245@gmail.com",
+    "sameAs": [
+      "https://linkedin.com/in/manindersingh11",
+      "https://github.com/maninder-12"
+    ]
+  }
+  </script>
 
   <style>
-    html, body {
-      height: 100%;
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
       margin: 0;
       display: flex;
       flex-direction: column;
-      font-family: 'Roboto', sans-serif;
-      background: url('it-room.webp') no-repeat center center fixed;
-      background-size: cover;
+      font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
       color: #333;
+      background: #1d2733 url('it-room.webp') no-repeat center / cover;
+      background-attachment: fixed;
     }
 
     .container {
       flex: 1;
+      width: 100%;
       max-width: 800px;
       margin: 0 auto;
       padding: 50px 20px;
@@ -38,243 +70,222 @@
       background: rgba(255, 255, 255, 0.95);
       border-radius: 10px;
       padding: 40px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .hero:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     }
 
     .hero h1 {
-      margin-bottom: 10px;
+      margin: 0 0 10px;
       font-size: 36px;
-      min-height: 45px;
+      min-height: 1.3em;          /* reserves space so the typing doesn't shift the layout */
     }
 
     .hero h2 {
       font-weight: 400;
       color: #555;
-      margin-bottom: 20px;
+      margin: 0 0 20px;
     }
 
     .hero p {
       line-height: 1.6;
-      margin-bottom: 30px;
+      margin: 0 0 30px;
     }
+
+    .profile-pic {
+      display: block;
+      width: 225px;
+      height: 225px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Quick facts */
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin: 30px 0;
+      padding: 0;
+      list-style: none;
+    }
+    .facts li { flex: 1 1 180px; }
+    .facts strong {
+      display: block;
+      font-size: 24px;
+      min-height: 1.3em;          /* keeps the row from jumping while text types in */
+      font-variant-numeric: tabular-nums;
+    }
+    .facts span { display: block; margin-top: 5px; color: #555; }
 
     .btn {
       display: inline-block;
       padding: 12px 25px;
       background-color: #0077cc;
-      color: white;
-      border: none;
+      color: #fff;
       border-radius: 5px;
       text-decoration: none;
       font-size: 16px;
       transition: background-color 0.3s ease, transform 0.2s ease;
     }
-
-    .btn:hover {
-      background-color: #005fa3;
-      transform: scale(1.05);
-    }
+    .btn:hover { background-color: #005fa3; transform: scale(1.05); }
 
     .social-links {
-      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 20px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
     }
-
     .social-links a {
-      margin: 0 10px;
-      color: #0077cc;
+      color: #0066b0;
       text-decoration: none;
       transition: color 0.3s ease;
     }
+    .social-links a:hover { color: #003f73; text-decoration: underline; }
 
-    .social-links a:hover {
-      color: #003f73;
+    .availability {
+      font-weight: 500;
+      font-size: 14px;
+      margin: 20px 0 0 !important;
+      color: #444;
+    }
+
+    /* Visible keyboard focus */
+    a:focus-visible {
+      outline: 3px solid #0077cc;
+      outline-offset: 3px;
+      border-radius: 4px;
     }
 
     footer {
       text-align: center;
       padding: 20px;
       font-size: 14px;
-      color: #555;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
     }
+    footer a { color: #fff; }
 
-    footer a {
-      color: #0077cc;
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    .profile-pic {
-      width: 225px;
-      height: 225px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    }
-
+    /* Entrance animation */
     @keyframes fadeSlideDown {
-      0% {
-        opacity: 0;
-        transform: translateY(-20px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
+    .animate { opacity: 0; animation: fadeSlideDown 1s ease forwards; }
+    .delay-1 { animation-delay: 0.3s; }
+    .delay-2 { animation-delay: 0.6s; }
+    .delay-3 { animation-delay: 0.9s; }
 
-    .animate {
-      opacity: 0;
-      animation: fadeSlideDown 1s ease forwards;
-    }
-
-    .animate-delay-1 {
-      animation-delay: 0.3s;
-    }
-
-    .animate-delay-2 {
-      animation-delay: 0.6s;
-    }
-
-    .animate-delay-3 {
-      animation-delay: 0.9s;
-    }
+    /* Typing cursor */
+    .cursor { display: inline-block; margin-left: 2px; animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
 
     @media (max-width: 600px) {
-      .hero {
-        padding: 20px;
-      }
+      /* Fixed backgrounds are janky / unsupported on iOS and cost scroll performance */
+      body { background-attachment: scroll; }
+      .container { padding: 24px 14px; }
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 28px; }
+      .hero h2 { font-size: 18px; }
+      .profile-pic { width: 180px; height: 180px; }
+      .btn { font-size: 15px; padding: 12px 22px; }
+      .social-links { flex-direction: column; gap: 4px; }
+      .social-links a { display: inline-block; padding: 8px 0; } /* bigger tap targets */
+    }
 
-      .hero h1 {
-        font-size: 28px;
-      }
-
-      .hero h2 {
-        font-size: 18px;
-      }
-
-      .btn {
-        display: inline-block;
-        font-size: 14px;
-        padding: 10px 20px;
-        margin-top: 10px;
-        max-width: 90%;
-      }
-
-      .social-links a {
-        display: block;
-        margin: 8px 0;
-        text-align: center;
-      }
-
-      .profile-pic {
-        width: 180px;
-        height: 180px;
-      }
+    /* Respect users who turn off animations */
+    @media (prefers-reduced-motion: reduce) {
+      .animate { opacity: 1; animation: none; }
+      .cursor { display: none; }
+      .btn, .btn:hover { transition: none; transform: none; }
     }
   </style>
 </head>
 <body>
-  <div class="container" id="top">
+  <main class="container" id="top">
     <section class="hero">
-      <h1><span id="typed-text"></span></h1>
-      <h2 class="animate animate-delay-1">IT Professional | Network & Support Specialist</h2>
-      <img src="profile.jpg" alt="Maninder Singh" class="profile-pic animate animate-delay-2" />
-      <p class="animate animate-delay-2">
-        I am a results-driven IT professional with a strong background in networking and IT support, currently pursuing my Master of Science in Information Technology Management. I specialize in configuring and troubleshooting network environments to ensure seamless connectivity and performance. My expertise extends to managing incoming IT tickets, providing timely and effective resolution of technical issues. Although my career has primarily focused on IT, I also possess strong programming skills and a deep passion for full-stack web development. I am proficient in technologies such as Python, HTML, CSS, JavaScript, React.js, and Next.js. I have developed websites to help promote and market small businesses and have worked on several hands-on projects throughout my academic coursework. 
+      <!-- Real text is in the HTML so search engines and screen readers always see it;
+           JS only animates it. -->
+      <h1 aria-label="Hello, I am Maninder Singh">
+        <span class="type" data-text="Hello, I am Maninder Singh" aria-hidden="true">Hello, I am Maninder Singh</span><span class="cursor" aria-hidden="true">|</span>
+      </h1>
+      <h2 class="animate delay-1">IT Professional | Network &amp; Support Specialist</h2>
+
+      <img src="profile.jpg" alt="Maninder Singh" class="profile-pic animate delay-2"
+           width="225" height="225" fetchpriority="high" decoding="async" />
+
+      <p class="animate delay-2">
+        I'm a results-driven IT professional with a strong background in networking and IT support, currently pursuing a Master of Science in Information Technology Management. I configure and troubleshoot network environments to keep connectivity and performance seamless, and I manage incoming IT tickets with fast, effective resolutions.
+      </p>
+      <p class="animate delay-2">
+        I'm also a full-stack web developer working with Python, HTML, CSS, JavaScript, React.js, and Next.js. I've built websites that help small businesses market themselves, along with several hands-on projects through my coursework.
       </p>
 
-      <!-- ✅ Quick Facts Section -->
-      <div class="quick-facts animate animate-delay-2" style="margin: 30px 0;">
-        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; text-align: center;">
-          <div style="flex: 1 1 200px;">
-            <h3 style="margin: 0; font-size: 24px;"><span id="typed-exp"></span></h3>
-            <p style="margin: 5px 0;">Experience</p>
-          </div>
-          <div style="flex: 1 1 200px;">
-            <h3 style="margin: 0; font-size: 24px;"><span id="typed-projects"></span></h3>
-            <p style="margin: 5px 0;">Completed</p>
-          </div>
-          <div style="flex: 1 1 200px;">
-            <h3 style="margin: 0; font-size: 24px;"><span id="typed-certs"></span></h3>
-            <p style="margin: 5px 0;">Earned</p>
-          </div>
-        </div>
-      </div>
+      <ul class="facts animate delay-2">
+        <li><strong class="type" data-text="2+ Years" data-delay="0">2+ Years</strong><span>Experience</span></li>
+        <li><strong class="type" data-text="5+ Projects" data-delay="900">5+ Projects</strong><span>Completed</span></li>
+        <li><strong class="type" data-text="4+ Certifications" data-delay="2000">4+ Certifications</strong><span>Earned</span></li>
+      </ul>
 
-      <!-- ✅ Resume Button -->
-      <a href="resume.pdf" class="btn animate animate-delay-3" download>Download Resume</a>
+      <a href="resume.pdf" class="btn animate delay-3" download="Maninder-Singh-Resume.pdf">Download Resume (PDF)</a>
 
-      <!-- ✅ Contact Links -->
-      <div class="social-links animate animate-delay-3">
-        <a href="https://linkedin.com/in/manindersingh11" target="_blank">LinkedIn</a>
-        <a href="mailto:singhmaninder1245@gmail.com">Email</a>
-        <a href="https://github.com/manindersingh111" target="_blank">GitHub</a>
-        <a href="tel:+17184155542">Phone Number</a>
-      </div>
+      <ul class="social-links animate delay-3" aria-label="Contact links">
+        <li><a href="https://linkedin.com/in/manindersingh11" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:singhmaninder1245@gmail.com">Email</a></li>
+        <li><a href="https://github.com/maninder-12" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="tel:+17184155542">Call</a></li>
+      </ul>
 
-      <!-- ✅ Availability Message -->
-      <p class="animate animate-delay-3" style="font-weight: 500; font-size: 14px; margin-top: 20px; color: #444;">
-        Let’s work together — available for freelance web development and IT consulting opportunities.
+      <p class="availability animate delay-3">
+        Let's work together — available for freelance web development and IT consulting opportunities.
       </p>
     </section>
-  </div>
+  </main>
 
-  <!-- ✅ Footer -->
   <footer>
-    &copy; 2025 Maninder Singh &nbsp;|&nbsp;
+    &copy; <span id="year">2026</span> Maninder Singh &nbsp;|&nbsp;
     <a href="#top">Back to Top</a>
   </footer>
 
-  <!-- ✅ Typed.js Initialization -->
+  <!-- Tiny built-in typing effect (replaces the Typed.js library — one less network request) -->
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      // Typing for name/title
-      new Typed("#typed-text", {
-        strings: ["Hello, I am Maninder Singh"],
-        typeSpeed: 50,
-        backSpeed: 25,
-        showCursor: true,
-        cursorChar: '|',
-        loop: false
-      });
+    (function () {
+      document.getElementById('year').textContent = new Date().getFullYear();
 
-      // Typing for quick facts
-      new Typed("#typed-exp", {
-        strings: ["2+ Years"],
-        typeSpeed: 50,
-        backSpeed: 25,
-        showCursor: false,
-        loop: false
-      });
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      new Typed("#typed-projects", {
-        strings: ["5+ Projects"],
-        typeSpeed: 50,
-        backSpeed: 25,
-        startDelay: 500,
-        showCursor: false,
-        loop: false
-      });
+      function type(el, speed) {
+        var text = el.dataset.text;
+        var delay = parseInt(el.dataset.delay || '0', 10);
+        var i = 0;
+        setTimeout(function tick() {
+          el.textContent = text.slice(0, ++i);
+          if (i < text.length) setTimeout(tick, speed);
+        }, delay);
+      }
 
-      new Typed("#typed-certs", {
-        strings: ["4+ Certifications"],
-        typeSpeed: 50,
-        backSpeed: 25,
-        startDelay: 1000,
-        showCursor: false,
-        loop: false
-      });
-    });
+      // Clear everything first so nothing flashes fully-typed
+      var all = document.querySelectorAll('.type');
+      all.forEach(function (el) { el.textContent = ''; });
+
+      // Heading types right away
+      type(document.querySelector('h1 .type'), 70);
+
+      // Stats wait until their row has finished fading in, then type one after another
+      var facts = document.querySelector('.facts');
+      var started = false;
+      function startFacts() {
+        if (started) return;
+        started = true;
+        facts.querySelectorAll('.type').forEach(function (el) { type(el, 90); });
+      }
+      facts.addEventListener('animationend', startFacts);
+      setTimeout(startFacts, 1800); // fallback in case animationend doesn't fire
+    })();
   </script>
 </body>
 </html>
