@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://maninder-12.github.io/sitemap.xml
