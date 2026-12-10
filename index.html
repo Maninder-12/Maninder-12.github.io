@@ -471,6 +471,22 @@
       margin: 0 auto 10px;
     }
 
+    /* Education keeps the original left-aligned timeline */
+    #education .timeline { text-align: left; }
+    #education .timeline > li {
+      border-left: 2px solid var(--line);
+      border-top: none;
+      padding: 0 0 24px 26px;
+    }
+    #education .timeline > li:last-child { padding-bottom: 0; }
+    #education .timeline > li::before {
+      position: absolute;
+      display: block;
+      margin: 0;
+      left: -7px;
+      top: 4px;
+    }
+
     /* Services: title and +/- button centered together, details list centered */
     .svc-head { justify-content: center; }
     .svc-list { list-style: none; padding: 14px 0 0; }
