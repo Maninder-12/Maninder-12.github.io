@@ -453,6 +453,29 @@
     .arrow { display: inline-block; transition: transform 0.25s ease; }
     .site-card:hover .arrow { transform: translateX(5px); }
 
+    /* ---------- Center everything inside the section boxes ---------- */
+    .card { text-align: center; }
+    .tile, .site-body { text-align: center; }
+    /* Testimonials stay left-aligned */
+    .tile.quote, .quote blockquote, .quote figcaption { text-align: left; }
+
+    /* Timeline (Education, Experience): centered entries with a small accent dot above each */
+    .timeline > li {
+      border-left: none;
+      padding: 18px 0 22px;
+    }
+    .timeline > li + li { border-top: 1px solid var(--line); }
+    .timeline > li::before {
+      position: static;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    /* Services: title and +/- button centered together, details list centered */
+    .svc-head { justify-content: center; }
+    .svc-list { list-style: none; padding: 14px 0 0; }
+    .svc-list li { margin-bottom: 8px; }
+
     /* Placeholders to replace before publishing */
     mark.todo { background: #ffe58a; color: #5a4300; padding: 0 3px; border-radius: 3px; }
 
