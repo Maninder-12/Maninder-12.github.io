@@ -496,8 +496,37 @@
     mark.todo { background: #ffe58a; color: #5a4300; padding: 0 3px; border-radius: 3px; }
 
     /* Cards fade in as you scroll to them */
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.shown { opacity: 1; transform: none; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(56px) scale(0.96);
+      filter: blur(6px);
+      transition: opacity 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  filter 0.6s ease;
+    }
+    .reveal.shown { opacity: 1; transform: none; filter: none; }
+
+    /* Items inside each section pop in one after another */
+    .stagger { opacity: 0; }
+    .shown .stagger {
+      animation: popIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation-delay: calc(var(--i, 0) * 45ms + 120ms);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.94); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* Animated network behind the intro card */
+    .hero { position: relative; overflow: hidden; isolation: isolate; }
+    .hero-net {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
 
     @media (max-width: 760px) {
       .nav-name { display: none; }          /* phones: just the scrollable links + toggle */
@@ -512,7 +541,8 @@
 
     /* Respect users who turn off animations */
     @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
+      .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+      .stagger, .shown .stagger { opacity: 1; animation: none; }
       .animate { opacity: 1; animation: none; }
       html { scroll-behavior: auto; }
       .cursor { display: none; }
@@ -542,6 +572,7 @@
 
   <main class="container" id="top">
     <section class="hero">
+      <canvas class="hero-net" aria-hidden="true"></canvas>
       <!-- Real text is in the HTML so search engines and screen readers always see it;
            JS only animates it. -->
       <h1 aria-label="Hello, I am Maninder Singh">
@@ -561,8 +592,8 @@
 
       <ul class="facts animate delay-2">
         <li><strong class="type" data-text="3+ Years" data-delay="0">3+ Years</strong><span>Experience</span></li>
-        <li><strong class="type" data-text="6 Projects" data-delay="900">6 Projects</strong><span>Completed</span></li>
-        <li><strong class="type" data-text="5 Certifications" data-delay="2000">5 Certifications</strong><span>Earned</span></li>
+        <li><strong class="type" data-text="6 Projects" data-delay="250">6 Projects</strong><span>Completed</span></li>
+        <li><strong class="type" data-text="5 Certifications" data-delay="500">5 Certifications</strong><span>Earned</span></li>
       </ul>
 
       <ul class="social-links animate delay-3" aria-label="Contact links">
@@ -924,7 +955,27 @@
         syncBtn();
       });
 
-      // Fade section cards in as they scroll into view
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Mark the items inside each section so they pop in one after another
+      if (!reduceMotion) {
+        document.querySelectorAll('.reveal').forEach(function (sec) {
+          sec.querySelectorAll('.skill-groups h3, .chips li, .tile, .site-card, .timeline > li, .sub-head, .tools')
+            .forEach(function (el, i) {
+              el.classList.add('stagger');
+              el.style.setProperty('--i', Math.min(i, 16));
+              // hand control back to hover effects once the entrance is done
+              el.addEventListener('animationend', function done(ev) {
+                if (ev.animationName !== 'popIn') return;
+                el.classList.remove('stagger');
+                el.style.removeProperty('--i');
+                el.removeEventListener('animationend', done);
+              });
+            });
+        });
+      }
+
+      // Slide, scale and un-blur section cards as they scroll into view
       var cards = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
@@ -956,7 +1007,87 @@
         document.querySelectorAll('main section[id]').forEach(function (sec) { spy.observe(sec); });
       }
 
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      // Animated network of dots and lines behind the intro card
+      (function () {
+        var cv = document.querySelector('.hero-net');
+        if (!cv || !cv.getContext) return;
+        var ctx = cv.getContext('2d'), hero = cv.parentNode;
+        var nodes = [], w = 0, h = 0, dpr = 1, running = false, visible = true;
+        var mouse = { x: -9999, y: -9999 };
+        var LINK = 130;
+
+        function size() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = hero.clientWidth; h = hero.clientHeight;
+          cv.width = w * dpr; cv.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          var count = Math.max(24, Math.min(64, Math.round(w * h / 9000)));
+          nodes = [];
+          for (var i = 0; i < count; i++) {
+            nodes.push({
+              x: Math.random() * w, y: Math.random() * h,
+              vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+              r: Math.random() * 1.6 + 1
+            });
+          }
+        }
+
+        function draw() {
+          var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+          var rgb = dark ? '108,180,238' : '0,119,204';
+          var base = dark ? 0.55 : 0.35;
+          ctx.clearRect(0, 0, w, h);
+          for (var i = 0; i < nodes.length; i++) {
+            var a = nodes[i];
+            for (var j = i + 1; j < nodes.length; j++) {
+              var b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
+              if (d < LINK) {
+                ctx.strokeStyle = 'rgba(' + rgb + ',' + (base * 0.45 * (1 - d / LINK)) + ')';
+                ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+              }
+            }
+            var mx = a.x - mouse.x, my = a.y - mouse.y, md = Math.sqrt(mx * mx + my * my);
+            if (md < LINK * 1.3) {
+              ctx.strokeStyle = 'rgba(' + rgb + ',' + (base * 0.8 * (1 - md / (LINK * 1.3))) + ')';
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+            }
+            ctx.fillStyle = 'rgba(' + rgb + ',' + base + ')';
+            ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        function step() {
+          if (!running) return;
+          for (var i = 0; i < nodes.length; i++) {
+            var n = nodes[i];
+            n.x += n.vx; n.y += n.vy;
+            if (n.x < 0 || n.x > w) n.vx *= -1;
+            if (n.y < 0 || n.y > h) n.vy *= -1;
+          }
+          draw();
+          requestAnimationFrame(step);
+        }
+        function start() { if (!running && visible && !document.hidden && !reduceMotion) { running = true; requestAnimationFrame(step); } }
+        function stop() { running = false; }
+
+        size(); draw();
+        window.addEventListener('resize', function () { size(); draw(); });
+        hero.addEventListener('pointermove', function (e) {
+          var r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+        });
+        hero.addEventListener('pointerleave', function () { mouse.x = mouse.y = -9999; });
+        document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+        document.querySelector('.theme-toggle').addEventListener('click', function () { if (!running) draw(); });
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) {
+            visible = en[0].isIntersecting; visible ? start() : stop();
+          }).observe(hero);
+        }
+        start();
+      })();
+
+      if (reduceMotion) return;
 
       function type(el, speed) {
         var text = el.dataset.text;
@@ -975,13 +1106,32 @@
       // Heading types right away
       type(document.querySelector('h1 .type'), 70);
 
-      // Stats wait until their row has finished fading in, then type one after another
+      // Stats count up from 0 once their row has faded in
+      function countUp(el) {
+        var m = el.dataset.text.match(/^(\d+)(.*)$/);
+        if (!m) { el.textContent = el.dataset.text; return; }
+        var target = parseInt(m[1], 10), suffix = m[2];
+        var delay = parseInt(el.dataset.delay || '0', 10), dur = 1400;
+        el.textContent = '0' + suffix;
+        setTimeout(function () {
+          var t0 = null;
+          requestAnimationFrame(function tick(t) {
+            if (t0 === null) t0 = t;
+            var p = Math.min((t - t0) / dur, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          });
+        }, delay);
+      }
+
       var facts = document.querySelector('.facts');
+      facts.querySelectorAll('.type').forEach(function (el) { el.textContent = '0' + el.dataset.text.replace(/^\d+/, ''); });
       var started = false;
       function startFacts() {
         if (started) return;
         started = true;
-        facts.querySelectorAll('.type').forEach(function (el) { type(el, 90); });
+        facts.querySelectorAll('.type').forEach(countUp);
       }
       facts.addEventListener('animationend', startFacts);
       setTimeout(startFacts, 1800); // fallback in case animationend doesn't fire
